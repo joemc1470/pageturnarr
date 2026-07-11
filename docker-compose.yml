@@ -1,0 +1,63 @@
+services:
+  pageturnarr:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: ${PAGETURNARR_IMAGE:-pageturnarr:local}
+    restart: unless-stopped
+    ports:
+      - "${PAGETURNARR_PORT:-8000}:8000"
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Etc/UTC}
+      APP_NAME: ${APP_NAME:-Pageturnarr}
+      DEBUG: ${DEBUG:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: ${DATABASE_URL:-sqlite+aiosqlite:////config/pageturnarr.db}
+      BOOKS_ROOT: ${BOOKS_ROOT:-/books/ebooks}
+      AUDIOBOOKS_ROOT: ${AUDIOBOOKS_ROOT:-/books/audiobooks}
+      SABNZBD_URL: ${SABNZBD_URL:-http://sabnzbd:8080}
+      SABNZBD_API_KEY: ${SABNZBD_API_KEY:-}
+      QBITTORRENT_URL: ${QBITTORRENT_URL:-}
+      QBITTORRENT_USERNAME: ${QBITTORRENT_USERNAME:-admin}
+      QBITTORRENT_PASSWORD: ${QBITTORRENT_PASSWORD:-}
+      QBITTORRENT_CATEGORY: ${QBITTORRENT_CATEGORY:-}
+      DELUGE_URL: ${DELUGE_URL:-http://deluge:8112}
+      DELUGE_PASSWORD: ${DELUGE_PASSWORD:-}
+      PROTOCOL_PREFERENCE: ${PROTOCOL_PREFERENCE:-prefer-usenet}
+      PAGETURNARR_BACKUP_DIR: ${PAGETURNARR_BACKUP_DIR:-/config/backups}
+      PROWLARR_URL: ${PROWLARR_URL:-}
+      PROWLARR_API_KEY: ${PROWLARR_API_KEY:-}
+      GOOGLE_BOOKS_API_KEY: ${GOOGLE_BOOKS_API_KEY:-}
+      AUTO_DOWNLOAD_WANTED: ${AUTO_DOWNLOAD_WANTED:-false}
+      SEARCH_INTERVAL_HOURS: ${SEARCH_INTERVAL_HOURS:-6}
+      IMPORT_INTERVAL_MINUTES: ${IMPORT_INTERVAL_MINUTES:-15}
+    volumes:
+      - pageturnarr_config:/config
+      - pageturnarr_books:/books
+      - downloads:/downloads
+
+  # Optional SABnzbd example. Uncomment this service and the sabnzbd_config
+  # volume below. Both services share the default Compose network and the
+  # downloads volume, so Pageturnarr reaches http://sabnzbd:8080 and sees the
+  # same completed-download paths.
+  # sabnzbd:
+  #   image: lscr.io/linuxserver/sabnzbd:latest
+  #   restart: unless-stopped
+  #   environment:
+  #     PUID: ${PUID:-1000}
+  #     PGID: ${PGID:-1000}
+  #     TZ: ${TZ:-Etc/UTC}
+  #   ports:
+  #     - "${SABNZBD_PORT:-8080}:8080"
+  #   volumes:
+  #     - sabnzbd_config:/config
+  #     - downloads:/downloads
+
+volumes:
+  pageturnarr_config:
+  pageturnarr_books:
+  downloads:
+  # sabnzbd_config:

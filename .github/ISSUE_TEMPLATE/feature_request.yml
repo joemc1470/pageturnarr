@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement for self-hosted Pageturnarr.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Explain the outcome you need and how it would work in a self-hosted setup.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Include the current workflow or limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the experience or behavior you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: input
+    id: deployment
+    attributes:
+      label: Deployment method
+      description: If relevant, say how you run Pageturnarr (for example Docker Compose or Kubernetes).
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context

@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * PageTurnarr design tokens — functional background-tool aesthetic (Sonarr/Radarr
+ * clarity, more modern). Zinc-neutral dark surfaces (NOT pure black), one restrained
+ * blue accent used sparingly, semantic status colors.
+ *
+ * Token NAMES are stable on purpose — screens not yet restyled inherit the new
+ * palette automatically. Only the VALUES changed from the old iOS-dark theme.
+ */
+:root {
+  /* Backgrounds — zinc, layered (base → panel → elevated) */
+  --bg-primary: #09090b;   /* zinc-950 — app base */
+  --bg-secondary: #18181b; /* zinc-900 — panels / cards / tables */
+  --bg-tertiary: #1f1f23;  /* between 900/800 — inputs, inset rows */
+  --bg-elevated: #27272a;  /* zinc-800 — hover / raised */
+
+  /* Text — zinc */
+  --text-primary: #f4f4f5;   /* zinc-100 */
+  --text-secondary: #a1a1aa; /* zinc-400 */
+  --text-tertiary: #71717a;  /* zinc-500 */
+
+  /*
+   * Accent — single restrained blue, used sparingly (primary buttons, active nav,
+   * key links). `--accent` keeps its name; the old per-media/status hues keep their
+   * names too but now carry the semantic status palette so legacy call sites stay
+   * on-theme:
+   *   --accent-green  → imported / ok      (emerald)
+   *   --accent-orange → downloading / warn (amber)
+   *   --accent-red    → missing / failed   (red)
+   *   --accent-purple → audio media tint   (violet)
+   *   --accent-yellow → caution            (amber, lighter)
+   */
+  --accent: #3b82f6;        /* blue-500 */
+  --accent-hover: #2563eb;  /* blue-600 */
+  --accent-purple: #8b5cf6; /* violet-500 — audio tint */
+  --accent-green: #10b981;  /* emerald-500 — imported / ok */
+  --accent-red: #ef4444;    /* red-500 — missing / failed */
+  --accent-orange: #f59e0b; /* amber-500 — downloading / warn */
+  --accent-yellow: #fbbf24; /* amber-400 — caution */
+
+  /* Borders — zinc, hairline */
+  --border: #27272a;        /* zinc-800 */
+  --border-strong: #3f3f46; /* zinc-700 */
+
+  /* Sidebar */
+  --sidebar-bg: #0c0c0e;    /* a hair above base so the rail reads as a panel */
+  --sidebar-width: 220px;
+
+  /* Topbar */
+  --topbar-height: 56px;
+
+  /* Subtle elevation — no glow, just depth */
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* Tabular figures for counts / sizes / dates so columns line up */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar — quiet, neutral */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b; /* zinc-600 */
+}
+
+/* Selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: var(--text-primary);
+}
+
+/* Focus ring — calm, accent */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Shimmer for Skeleton — quiet, neutral, no shine streak */
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.shimmer {
+  background: var(--bg-elevated);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Pulse dot for in-progress status — subtle */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
